@@ -1,0 +1,26 @@
+name: auto-watch
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: Watch every repo, not only the ones created in the last day
+        type: boolean
+        default: false
+      dry-run:
+        description: Show what would be watched without changing anything
+        type: boolean
+        default: false
+permissions:
+  actions: write
+  contents: read
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to v1.0.2 by commit SHA: this step receives a PAT with repo scope.
+      - uses: Jubstaaa/auto-watch@7967caa38154e93fb1a9dd13206f6124c588e412 # v1.0.2
+        with:
+          token: ${{ secrets.AUTO_WATCH_TOKEN }}
+          backfill: ${{ inputs.backfill || false }}
+          dry-run: ${{ inputs.dry-run || false }}
